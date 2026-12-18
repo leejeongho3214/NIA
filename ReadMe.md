@@ -88,7 +88,7 @@ classification on the DSLR test set). The CoAtNet-4 models of the paper are not 
   (dryness 5, pigmentation 6, pore 6, sagging 6, wrinkle 7)
 - A **separate model** is trained for each of the 5 visual-grade tasks
 
-### Training Setup (the defaults of `tool/main.py`, which produced the released checkpoints)
+### Training Setup (the defaults of `tool/main.py`, used for the paper's results)
 
 | Item | Value |
 | --- | --- |
@@ -112,7 +112,6 @@ The test split is never used during training.
 | Resource | Link | Location |
 | --- | --- | --- |
 | Raw facial images & labels (AI-Hub) | [Link](https://www.aihub.or.kr/aihubdata/data/view.do?currMenu=&topMenu=&aihubDataSe=data&dataSetSn=71645) | `dataset/img`, `dataset/label` |
-| ResNet-50 checkpoints (seeds 1–4, `class`) | [Link](https://gofile.me/7wbhv/FpFhxyCZX) | `checkpoint/class/{1-4}st_resnet50/save_model/<task>/state_dict.bin` |
 | Dataset split JSON | [Link](https://gofile.me/7wbhv/hpeVMNNOg) | `dataset/split` |
 
 > 🔑 To get the **password** for the archives, please contact us by email → [72210297@dankook.ac.kr](mailto:72210297@dankook.ac.kr)
@@ -182,7 +181,7 @@ the expected grade rounded to the nearest integer and clipped to the GT grade ra
 averages it over the four seeds. Use `--argmax` to score the argmax grade instead. For
 regression, NMAE = MAE / (max GT − min GT).
 
-Expected result with the released checkpoints (DSLR test set, mean of seeds 1–4, paper Table 6):
+Expected result (DSLR test set, mean of seeds 1–4, paper Table 6):
 
 | Model | MAE | Pearson r | %MAE = 0 | %MAE ≤ 1 | %MAE ≤ 2 |
 | --- | --- | --- | --- | --- | --- |
@@ -190,8 +189,8 @@ Expected result with the released checkpoints (DSLR test set, mean of seeds 1–
 
 The table was produced with the crops used during training. About 1 in 5 of those crops differ
 slightly from what `img_crop.py` produces (a few pixels of black margin at the window edge), so
-crops regenerated with `img_crop.py` give marginally different numbers. Measured with the released
-checkpoints on regenerated crops: MAE 0.63, r 0.79, %MAE = 0 50.96, ≤ 1 91.45, ≤ 2 98.84.
+crops regenerated with `img_crop.py` give marginally different numbers. Measured with the paper's
+models on regenerated crops: MAE 0.63, r 0.79, %MAE = 0 50.96, ≤ 1 91.45, ≤ 2 98.84.
 
 ---
 
